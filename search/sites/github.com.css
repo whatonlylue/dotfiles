@@ -1,0 +1,134 @@
+/* GitHub: gruvbox e-ink, square corners, signal accent. Follows GitHub's own
+ * light/dark. Values are light-dark(light, dark), same palette as kitty. */
+[data-color-mode] {
+  --k-paper: light-dark(#f2efe0, #282828);
+  --k-paper2: light-dark(#eae5d7, #313030);
+  --k-paper3: light-dark(#e1dcce, #3a3837);
+  --k-rule: light-dark(#cbc5b9, #4d4a48);
+  --k-ink: light-dark(#3b3837, #cdc5b6);
+  --k-dim: light-dark(#6b645e, #a29a90);
+  --k-red: light-dark(#a03f3c, #d87972);
+  --k-green: light-dark(#566213, #a5b86a);
+  --k-yellow: light-dark(#7a5c04, #e0b85c);
+  --k-blue: light-dark(#316c81, #73abbf);
+  --k-purple: light-dark(#8e4d73, #d08dac);
+  --k-aqua: light-dark(#286c53, #82c1a6);
+  --k-orange: light-dark(#a85721, #e29668);
+  --k-mark: light-dark(#a85721, #d4f03c);
+
+  --bgColor-default: var(--k-paper) !important;
+  --bgColor-muted: var(--k-paper2) !important;
+  --bgColor-inset: var(--k-paper2) !important;
+  --bgColor-disabled: var(--k-paper3) !important;
+  --page-header-bgColor: var(--k-paper) !important;
+  --header-bgColor: var(--k-paper) !important;
+  --headerSearch-bgColor: var(--k-paper2) !important;
+  --headerSearch-borderColor: var(--k-rule) !important;
+  --overlay-bgColor: var(--k-paper) !important;
+  --overlay-borderColor: var(--k-rule) !important;
+  --bgColor-accent-muted: color-mix(in srgb, var(--k-blue) 16%, transparent) !important;
+  --bgColor-neutral-muted: color-mix(in srgb, var(--k-dim) 20%, transparent) !important;
+  --bgColor-attention-muted: color-mix(in srgb, var(--k-yellow) 18%, transparent) !important;
+  --bgColor-success-muted: color-mix(in srgb, var(--k-green) 18%, transparent) !important;
+  --bgColor-danger-muted: color-mix(in srgb, var(--k-red) 16%, transparent) !important;
+
+  --fgColor-default: var(--k-ink) !important;
+  --fgColor-muted: var(--k-dim) !important;
+  --fgColor-neutral: var(--k-dim) !important;
+  --fgColor-accent: var(--k-blue) !important;
+  --fgColor-link: var(--k-blue) !important;
+  --fgColor-success: var(--k-green) !important;
+  --fgColor-open: var(--k-green) !important;
+  --fgColor-attention: var(--k-yellow) !important;
+  --fgColor-severe: var(--k-orange) !important;
+  --fgColor-danger: var(--k-red) !important;
+  --fgColor-closed: var(--k-red) !important;
+  --fgColor-done: var(--k-purple) !important;
+  --fgColor-sponsors: var(--k-purple) !important;
+
+  --borderColor-default: var(--k-rule) !important;
+  --borderColor-muted: var(--k-rule) !important;
+  --borderColor-neutral-muted: var(--k-rule) !important;
+  --underlineNav-borderColor-active: var(--k-mark) !important;
+
+  --control-bgColor-rest: var(--k-paper2) !important;
+  --control-bgColor-hover: var(--k-paper3) !important;
+  --control-bgColor-active: var(--k-paper3) !important;
+  --control-borderColor-rest: var(--k-rule) !important;
+  --control-fgColor-rest: var(--k-ink) !important;
+  --control-fgColor-placeholder: var(--k-dim) !important;
+  --button-default-bgColor-rest: var(--k-paper2) !important;
+  --button-default-bgColor-hover: var(--k-paper3) !important;
+  --button-default-bgColor-active: var(--k-paper3) !important;
+  --button-default-fgColor-rest: var(--k-ink) !important;
+  --button-default-borderColor-rest: var(--k-rule) !important;
+  --button-default-borderColor-hover: var(--k-dim) !important;
+  --button-primary-bgColor-rest: #d4f03c !important;
+  --button-primary-bgColor-hover: #c5e02f !important;
+  --button-primary-bgColor-active: #b7d126 !important;
+  --button-primary-fgColor-rest: #222222 !important;
+  --button-primary-iconColor-rest: #222222 !important;
+  --button-primary-borderColor-rest: #d4f03c !important;
+  --button-primary-borderColor-hover: #c5e02f !important;
+
+  --treeViewItem-leadingVisual-iconColor-rest: var(--k-dim) !important;
+
+  /* Code */
+  --codeMirror-bgColor: var(--k-paper) !important;
+  --codeMirror-fgColor: var(--k-ink) !important;
+  --codeMirror-gutters-bgColor: var(--k-paper) !important;
+  --codeMirror-lines-bgColor: var(--k-paper) !important;
+  --color-prettylights-syntax-comment: var(--k-dim) !important;
+  --color-prettylights-syntax-keyword: var(--k-red) !important;
+  --color-prettylights-syntax-string: var(--k-green) !important;
+  --color-prettylights-syntax-constant: var(--k-purple) !important;
+  --color-prettylights-syntax-entity: var(--k-aqua) !important;
+  --color-prettylights-syntax-entity-tag: var(--k-blue) !important;
+  --color-prettylights-syntax-variable: var(--k-orange) !important;
+  --color-prettylights-syntax-storage-modifier-import: var(--k-ink) !important;
+
+  --diffBlob-hunkNum-bgColor-rest: var(--k-paper3) !important;
+  --diffBlob-hunkNum-bgColor-hover: var(--k-rule) !important;
+  --diffBlob-hunkNum-fgColor-hover: var(--k-ink) !important;
+  --diffBlob-additionNum-bgColor: color-mix(in srgb, var(--k-green) 26%, transparent) !important;
+  --diffBlob-additionWord-bgColor: color-mix(in srgb, var(--k-green) 34%, transparent) !important;
+  --diffBlob-deletionNum-bgColor: color-mix(in srgb, var(--k-red) 24%, transparent) !important;
+  --diffBlob-deletionWord-bgColor: color-mix(in srgb, var(--k-red) 34%, transparent) !important;
+
+  /* Flat and square; round avatars stay round */
+  --borderRadius-small: 0 !important;
+  --borderRadius-medium: 0 !important;
+  --borderRadius-large: 0 !important;
+  --borderRadius-default: 0 !important;
+  --shadow-resting-xsmall: none !important;
+  --shadow-resting-small: none !important;
+  --shadow-resting-medium: none !important;
+  --shadow-floating-small: 0 0 0 1px var(--k-rule) !important;
+  --shadow-floating-medium: 0 0 0 1px var(--k-rule) !important;
+  --shadow-floating-large: 0 0 0 1px var(--k-rule) !important;
+}
+
+.octicon-file-directory-fill { color: var(--k-dim) !important; }
+
+/* Small uppercase labels */
+nav[aria-label="Repository"] a,
+.UnderlineNav-item,
+.Label {
+  font-family: "FiraCode Nerd Font Mono", ui-monospace, monospace !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+}
+.Label { border-radius: 0 !important; }
+
+/* Zapped. Delete a line to bring that thing back. */
+header .AppHeader-logo, header a[href="https://github.com/"]:has(.octicon-mark-github), /* logo (Home is in the menu) */
+header a[href="/copilot"], header .AppHeader-CopilotChat, /* Copilot */
+a[href^="/contact/report-content"],
+footer.footer {
+  display: none !important;
+}
+header a:has(> .octicon-mark-github), header a:has(svg[class*="mark-github"]),
+header a[href="/copilot"] ~ button, header a[href="/copilot"] + * button, header button[id*="copilot"] {
+  display: none !important;
+}
+header div:has(a[href="/copilot"]):not(:has(a[href="/issues"], a[href="/pulls"], .octicon-search, .octicon-plus)) { display: none !important; }

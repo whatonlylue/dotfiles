@@ -1,13 +1,17 @@
 return {
-    "williamboman/mason.nvim",
-
-    "williamboman/mason-lspconfig.nvim",
-
-    'ellisonleao/gruvbox.nvim',
+    {
+        "williamboman/mason.nvim",
+        opts = {}
+    },
 
     "neovim/nvim-lspconfig",
 
-    "sphamba/smear-cursor.nvim",
+    "ellisonleao/gruvbox.nvim",
+
+    {
+        "sphamba/smear-cursor.nvim",
+        opts = {}
+    },
 
     "lewis6991/gitsigns.nvim",
 
@@ -23,9 +27,9 @@ return {
 
         dependencies = {
             'rafamadriz/friendly-snippets',
-            'L3MON4D3/LuaSnip'
+            'L3MON4D3/LuaSnip',
+            "neovim/nvim-lspconfig",
         },
-
         version = '1.*',
 
         --@module 'blink.cmp'

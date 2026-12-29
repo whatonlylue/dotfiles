@@ -1,0 +1,160 @@
+/* Gruvbox E-ink for Zen: warm paper, faded ink, flat.
+ * Same palette as kitty (light/dark-theme.auto.conf) and nvim (lua/config/theme.lua).
+ *
+ * Lives in ~/.config/zen and is symlinked into the Zen profile's chrome/ folder.
+ * Colors use light-dark(), which follows the color-scheme Zen sets on the
+ * window, menus and panels. That tracks macOS light/dark, and also Zen's own
+ * light/dark command (the prefers-color-scheme query does not, reliably).
+ *
+ * Zen's workspace theme picker writes colors as inline styles at runtime,
+ * on the window root and on a few child elements. User-sheet !important
+ * beats those, so every override here is !important and targets the same
+ * elements Zen writes to. Written against Zen 1.23.3b; Zen's variable names
+ * are internal, so a Zen update may need small fixes here. */
+
+/* ---------- Palette: light-dark(light value, dark value) ---------- */
+
+:root {
+  --eink-paper: light-dark(#f2efe0, #282828);
+  --eink-paper-2: light-dark(#eae5d7, #313030);
+  --eink-paper-3: light-dark(#e1dcce, #3a3837);
+  --eink-rule: light-dark(#cbc5b9, #4d4a48);
+  --eink-ink: light-dark(#3b3837, #cdc5b6);
+  --eink-ink-dim: light-dark(#787069, #8c847d);
+  --eink-accent: light-dark(#a85721, #e29668);
+  --eink-link: light-dark(#316c81, #73abbf);
+
+  /* Zen uses light-dark(paper, dark) for backgrounds and the reverse for
+     text, so "paper" must be light paper / dark ink and "dark" the opposite. */
+  --zen-branding-paper: light-dark(#f2efe0, #cdc5b6) !important;
+  --zen-branding-dark: light-dark(#3b3837, #282828) !important;
+}
+
+/* ---------- Colors ---------- */
+
+:root {
+  --zen-primary-color: var(--eink-accent) !important;
+
+  --zen-colors-primary: var(--eink-paper-3) !important;
+  --zen-colors-secondary: var(--eink-paper-3) !important;
+  --zen-colors-tertiary: var(--eink-paper) !important;
+  --zen-colors-hover-bg: var(--eink-paper-2) !important;
+  --zen-colors-primary-foreground: var(--eink-ink) !important;
+  --zen-colors-border: var(--eink-rule) !important;
+  --zen-colors-border-contrast: var(--eink-rule) !important;
+  --zen-colors-input-bg: var(--eink-paper-2) !important;
+  --zen-dialog-background: var(--eink-paper) !important;
+  --zen-urlbar-background: var(--eink-paper-2) !important;
+  --zen-themed-toolbar-bg-transparent: var(--eink-paper) !important;
+  --zen-appcontent-border: 1px solid var(--eink-rule) !important;
+
+  --toolbox-textcolor: var(--eink-ink) !important;
+  --toolbox-textcolor-inactive: var(--eink-ink) !important;
+  --toolbar-color: var(--eink-ink) !important;
+  --toolbar-bgcolor: var(--eink-paper) !important;
+  --toolbar-field-color: var(--eink-ink) !important;
+  --toolbar-field-focus-color: var(--eink-ink) !important;
+  --toolbar-field-background-color: var(--eink-paper-2) !important;
+  --toolbar-field-focus-background-color: var(--eink-paper) !important;
+  --zen-toolbar-element-bg: var(--eink-paper-2) !important;
+  --zen-toolbar-element-bg-hover: var(--eink-paper-3) !important;
+  --toolbarbutton-icon-fill: var(--eink-ink) !important;
+  --toolbarbutton-background-color-hover: var(--eink-paper-2) !important;
+  --toolbarbutton-background-color-active: var(--eink-paper-3) !important;
+
+  --lwt-text-color: var(--eink-ink) !important;
+  --lwt-sidebar-background-color: var(--eink-paper) !important;
+  --lwt-sidebar-text-color: var(--eink-ink) !important;
+  --sidebar-background-color: var(--eink-paper) !important;
+  --sidebar-text-color: var(--eink-ink) !important;
+
+  --arrowpanel-background: var(--eink-paper) !important;
+  --arrowpanel-color: var(--eink-ink) !important;
+  --arrowpanel-border-color: var(--eink-rule) !important;
+  --panel-separator-color: var(--eink-rule) !important;
+  --zen-sidebar-notification-bg: var(--eink-paper) !important;
+
+  --focus-outline-color: var(--eink-accent) !important;
+  --link-color: var(--eink-link) !important;
+
+  /* No shadows anywhere: flat paper */
+  --zen-big-shadow: none !important;
+  --zen-sidebar-notification-shadow: none !important;
+  --zen-sidebar-notification-outline: 1px solid var(--eink-rule) !important;
+}
+
+/* Tabs: Zen sets these on the workspace and on essentials tiles too */
+:root,
+zen-workspace,
+.tabbrowser-tab[zen-essential="true"] {
+  --tab-background-color-selected: var(--eink-paper-3) !important;
+  --tab-background-color-hover: var(--eink-paper-2) !important;
+  --tab-text-color-selected: var(--eink-ink) !important;
+  --tab-box-shadow-selected: none !important;
+  --zen-essential-tab-selected-bg: var(--eink-paper-3) !important;
+  --zen-essential-tab-selected-bg-hover: var(--eink-paper-3) !important;
+}
+
+/* Window and sidebar background: the workspace theme writes these inline */
+#zen-browser-background,
+.zen-toolbar-background {
+  --zen-main-browser-background: var(--eink-paper) !important;
+  --zen-main-browser-background-toolbar: var(--eink-paper) !important;
+  --zen-main-browser-background-old: var(--eink-paper) !important;
+  --zen-main-browser-background-toolbar-old: var(--eink-paper) !important;
+  --zen-background-opacity: 1 !important;
+}
+
+.zen-browser-grain {
+  display: none !important;
+}
+
+/* ---------- Flatten ---------- */
+
+/* Page card: hairline instead of a drop shadow */
+#tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer {
+  box-shadow: 0 0 0 1px var(--eink-rule) !important;
+}
+
+/* Selected tab: darker paper with a hairline, no shadow */
+.tabbrowser-tab:is([visuallyselected], [multiselected="true"]) > .tab-stack > .tab-background {
+  box-shadow: none !important;
+  outline: 1px solid var(--eink-rule) !important;
+  outline-offset: -1px !important;
+}
+
+/* Compact-mode floating sidebar/toolbar */
+.zen-toolbar-background {
+  background: var(--eink-paper) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+
+  &::before,
+  &::after {
+    outline-color: var(--eink-rule) !important;
+  }
+}
+
+/* Floating URL bar: solid paper, hairline, no glow or blur */
+#urlbar[breakout-extend] .urlbar-background {
+  background-color: var(--eink-paper) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  outline: 1px solid var(--eink-rule) !important;
+}
+
+/* Menus and panels */
+menupopup,
+panel {
+  --panel-background-color: var(--eink-paper) !important;
+  --panel-border-color: var(--eink-rule) !important;
+  --panel-shadow: none !important;
+}
+
+/* Toasts: ink on paper instead of an accent gradient */
+#zen-toast-container .zen-toast {
+  background: var(--eink-paper-3) !important;
+  color: var(--eink-ink) !important;
+  box-shadow: none !important;
+  outline: 1px solid var(--eink-rule) !important;
+}

@@ -1,0 +1,97 @@
+/* Canvas (Georgia Tech): gruvbox paper, square corners, signal accent.
+ * Always light paper: Canvas has no dark theme, and course pages carry their
+ * own dark text colors, which would vanish on charcoal. */
+:root {
+  --k-paper: #f2efe0; --k-paper2: #eae5d7; --k-paper3: #e1dcce; --k-rule: #cbc5b9;
+  --k-ink: #3b3837; --k-dim: #6b645e; --k-blue: #316c81; --k-char: #282828; --k-signal: #d4f03c;
+
+  --ic-brand-primary: var(--k-blue) !important;
+  --ic-link-color: var(--k-blue) !important;
+  --ic-brand-font-color-dark: var(--k-ink) !important;
+  --ic-brand-button--primary-bgd: var(--k-signal) !important;
+  --ic-brand-button--primary-text: #222222 !important;
+  --ic-brand-global-nav-bgd: var(--k-char) !important;
+  --ic-brand-global-nav-ic-icon-svg-fill: #cdc5b6 !important;
+  --ic-brand-global-nav-menu-item__text-color: #cdc5b6 !important;
+  --ic-brand-global-nav-ic-icon-svg-fill--active: #222222 !important;
+  --ic-brand-global-nav-menu-item__text-color--active: #222222 !important;
+}
+
+html, body, #application, .ic-Layout-body { background: var(--k-paper) !important; }
+body, #content, #right-side { color: var(--k-ink) !important; }
+
+/* Left navigation */
+.ic-app-header, .ic-app-header__logomark-container { background: var(--k-char) !important; }
+.ic-app-header__menu-list-link { border-radius: 0 !important; }
+.ic-app-header__menu-list-item--active .ic-app-header__menu-list-link { background: var(--k-signal) !important; }
+
+/* Course menu: numbered-label look */
+#section-tabs a, .ic-app-course-menu nav a {
+  font-family: "FiraCode Nerd Font Mono", ui-monospace, monospace !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+}
+#section-tabs a.active {
+  background: var(--k-signal) !important;
+  color: #222222 !important;
+  border-left-color: var(--k-ink) !important;
+}
+
+/* Rules, tables, lists */
+.ic-app-nav-toggle-and-crumbs, .ic-Table th, .ic-Table td, .mini_calendar, .mini_calendar td {
+  border-color: var(--k-rule) !important;
+}
+#breadcrumbs, .ic-Table tr, .ic-Table th, .ic-Table td { background-color: transparent !important; }
+#breadcrumbs a { color: var(--k-blue) !important; }
+.ic-Table tbody tr:hover { background-color: var(--k-paper2) !important; }
+.ig-header, .item-group-condensed .ig-header { background: var(--k-paper3) !important; border-color: var(--k-rule) !important; }
+.item-group-condensed, .item-group-container, .ig-list .ig-row {
+  background: var(--k-paper) !important;
+  border-color: var(--k-rule) !important;
+}
+.ig-list .ig-row:hover { background: var(--k-paper2) !important; }
+
+.header-bar { background: var(--k-paper) !important; border-color: var(--k-rule) !important; }
+
+/* Cards, buttons and fields: flat and square */
+.btn:not(.btn-primary, .btn-danger), .Button:not([class*="Button--"]) {
+  background: var(--k-paper2) !important;
+  border-color: var(--k-rule) !important;
+  color: var(--k-ink) !important;
+}
+.ic-DashboardCard, .ic-DashboardCard__header_content, .ic-DashboardCard__action-container {
+  background: var(--k-paper2) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ic-DashboardCard { border: 1px solid var(--k-rule) !important; }
+.Button, .btn, .ui-button, .ic-Input, input[type="text"], select, textarea {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.Button--primary, .btn-primary {
+  background: var(--k-signal) !important;
+  border-color: var(--k-signal) !important;
+  color: #222222 !important;
+}
+
+/* Zapped. Delete a line to bring that thing back. */
+.ic-app-header__logomark-container, /* logo in the nav (Dashboard is just below) */
+.ic-sidebar-logo, /* logo in the right column */
+#footer, .ic-app-footer,
+.event-details::after, .events_list a::after { /* white fades over Recent Feedback */
+  display: none !important;
+}
+
+/* Dashboard: no course pictures, a strip of the course color instead */
+.ic-Dashboard-header__layout, #dashboard_header_container { background: var(--k-paper) !important; }
+.ic-DashboardCard .ic-DashboardCard__header_image { background-image: none !important; }
+.ic-DashboardCard .ic-DashboardCard__header_hero { height: 40px !important; opacity: 1 !important; border-radius: 0 !important; }
+.ic-DashboardCard .ic-DashboardCard__header-title, .ic-DashboardCard .ic-DashboardCard__header-title * { color: var(--k-ink) !important; }
+
+/* Slide-out drawers (Account, Courses, Help) and the Immersive Reader button */
+#nav-tray-portal [role="dialog"], #nav-tray-portal [role="dialog"] > * { background: var(--k-paper) !important; }
+[id^="immersive_reader"] button, [id^="immersive_reader"] button > span {
+  background: var(--k-paper2) !important;
+  border-radius: 0 !important;
+}

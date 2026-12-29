@@ -1,0 +1,110 @@
+/* YouTube: gruvbox e-ink, square corners, signal accent. Follows YouTube's own
+ * light/dark (the "dark" attribute it puts on <html>). */
+html {
+  --k-paper: #f2efe0; --k-paper2: #eae5d7; --k-paper3: #e1dcce; --k-rule: #cbc5b9;
+  --k-ink: #3b3837; --k-dim: #6b645e; --k-blue: #316c81;
+}
+html[dark] {
+  --k-paper: #282828; --k-paper2: #313030; --k-paper3: #3a3837; --k-rule: #4d4a48;
+  --k-ink: #cdc5b6; --k-dim: #a29a90; --k-blue: #73abbf;
+}
+html, html [dark], html [light] {
+  --yt-sys-color-baseline--base-background: var(--k-paper) !important;
+  --yt-sys-color-baseline--raised-background: var(--k-paper2) !important;
+  --yt-sys-color-baseline--surface-container: var(--k-paper2) !important;
+  --yt-sys-color-baseline--menu-background: var(--k-paper2) !important;
+  --yt-sys-color-baseline--additive-background: var(--k-paper3) !important;
+  --yt-sys-color-baseline--tonal-background: var(--k-paper3) !important;
+  --yt-sys-color-baseline--button-chip-background-hover: var(--k-rule) !important;
+  --yt-sys-color-baseline--mono-tonal-hover: var(--k-rule) !important;
+  --yt-sys-color-baseline--frosted-glass-desktop: var(--k-paper) !important;
+  --yt-sys-color-baseline--outline: var(--k-rule) !important;
+  --yt-sys-color-baseline--outline-opaque: var(--k-rule) !important;
+  --yt-sys-color-baseline--text-primary: var(--k-ink) !important;
+  --yt-sys-color-baseline--text-secondary: var(--k-dim) !important;
+  --yt-sys-color-baseline--call-to-action: var(--k-blue) !important;
+  --yt-sys-color-baseline--suggested-action: var(--k-paper3) !important;
+  /* Subscribe button and the selected chip */
+  --yt-sys-color-baseline--inverted-background: #d4f03c !important;
+  --yt-sys-color-baseline--inverted-background-hover: #c5e02f !important;
+  --yt-sys-color-baseline--mono-filled-hover: #c5e02f !important;
+  --yt-sys-color-baseline--text-primary-inverse: #222222 !important;
+}
+
+/* YouTube's live styles use these scrambled names for the same colors. If a
+ * YouTube update renames them, the page falls back to its stock colors here
+ * and this block needs new names. Read from the site on 2026-12-28. */
+html, html [dark], html [light] {
+  --tffc2fd3a644f6275: var(--k-ink) !important; /* text */
+  --t3e41d7b17b187f69: var(--k-paper) !important; /* page */
+  --t518e925f61bdcb91: var(--k-paper2) !important; /* raised */
+  --t08a7c6c176cbc5c2: var(--k-paper2) !important; /* menus */
+  --t7f4f2c6d54836ce0: var(--k-paper3) !important; /* chips, tonal buttons */
+  --tc87f6a7f05e65fc4: var(--k-paper3) !important; /* badges */
+  --t20480717de80f555: var(--k-rule) !important; /* chip hover */
+  --t416e5931fc464589: var(--k-rule) !important; /* button hover */
+  --tf3fc855af2285f5f: var(--k-rule) !important; /* lines */
+  --t4a6da19e16bf221a: var(--k-dim) !important; /* secondary text */
+  --t7e34d5baa4ea6277: var(--k-dim) !important; /* disabled text */
+  --t2d807bb79e75606d: var(--k-blue) !important; /* links */
+  --taf7bd2f2e5a02772: var(--k-blue) !important; /* links */
+  --tfa3475c508f5dfef: var(--k-paper3) !important; /* suggested action */
+  --t1405e70a39276293: #d4f03c !important; /* Subscribe, selected chip */
+  --t6216186c28b3834b: #222222 !important; /* text on those */
+  --tdc8af6750f0dad0d: #222222 !important;
+}
+
+ytd-app, #masthead-container #background { background: var(--k-paper) !important; }
+
+/* Search box */
+.ytSearchboxComponentInputBox {
+  background: var(--k-paper2) !important;
+  border-color: var(--k-rule) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ytSearchboxComponentInputBox input { color: var(--k-ink) !important; }
+.ytSearchboxComponentSearchButton {
+  background: var(--k-paper3) !important;
+  border-color: var(--k-rule) !important;
+  border-radius: 0 !important;
+}
+
+/* Subscribe and other filled buttons */
+.ytSpecButtonShapeNextFilled.ytSpecButtonShapeNextMono {
+  background: #d4f03c !important;
+  color: #222222 !important;
+}
+
+/* Square everything but avatars */
+ytd-thumbnail, ytd-thumbnail a, yt-thumbnail-view-model, .ytThumbnailViewModelHost,
+ytd-player, #container.ytd-player, #ytd-player, .html5-video-player, .html5-video-container video,
+#description.ytd-watch-metadata, .ytSpecButtonShapeNextHost, .ytChipShapeChip,
+ytd-guide-entry-renderer, ytd-guide-entry-renderer a, ytd-menu-popup-renderer, ytd-live-chat-frame {
+  border-radius: 0 !important;
+}
+
+/* Progress bar */
+.ytp-play-progress, .ytp-swatch-background-color { background: #d4f03c !important; }
+
+/* Small uppercase labels */
+.ytChipShapeChip, #guide-section-title {
+  font-family: "FiraCode Nerd Font Mono", ui-monospace, monospace !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+}
+/* Zapped. Delete a line to bring that thing back. */
+ytd-masthead ytd-topbar-logo-renderer, /* logo (Home is in the sidebar) */
+ytd-masthead #voice-search-button,
+ytd-masthead ytd-button-renderer:has([aria-label="Create"]),
+ytd-masthead button[aria-label="Ask YouTube"],
+ytd-rich-section-renderer:has(a[href^="/shorts/"]), /* Shorts: home */
+grid-shelf-view-model:has(a[href^="/shorts/"]), ytd-reel-shelf-renderer, /* Shorts: search, watch */
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"]), ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-guide-renderer #footer,
+#cinematics, #cinematics-container { /* glow round the player */
+  display: none !important;
+}
+ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]), ytd-guide-entry-renderer:has(a[href^="/shorts"]) { display: none !important; }
+tp-yt-app-drawer ytd-topbar-logo-renderer { display: none !important; }
+ytd-merch-shelf-renderer { display: none !important; } /* shop shelf under videos */
