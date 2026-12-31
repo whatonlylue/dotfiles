@@ -1,2 +1,18 @@
 uv/
 muse/
+
+# Secrets and private keys
+mise/age.txt
+gh/hosts.yml
+*.pem
+*.key
+.env
+.env.*
+
+# Machine-local state
+cagent/.cagent_first_run
+cagent/user-uuid
+jj/repos/
+
+# Backups
+*.bak

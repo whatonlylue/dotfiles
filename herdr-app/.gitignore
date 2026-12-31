@@ -1,0 +1,12 @@
+# Herdr writes most of this folder itself. Track only the custom setup.
+*
+!*/
+!.gitignore
+!AGENTS.local.md
+!settings.json
+!themes/gruvbox-*.json
+!layouts/gruvbox.json
+!mods/gruvbox-*/**
+mods/gruvbox-*/gpui-kit.d.ts
+mods/gruvbox-*/jsconfig.json
+layouts/.state/
